@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Usuário</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(to right, #eef2f3, #8e9eab);
+    }
+
+    form {
+      background-color: #ffffff;
+      padding: 30px;
+      max-width: 500px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="file"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 3px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+
+    .radio-group,
+    .checkbox-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 5px;
+      flex-wrap: wrap;
+    }
+
+    .radio-group label,
+    .checkbox-group label {
+      font-weight: normal;
+      color: #333;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 25px;
+      background-color: #007bff;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #resultado {
+      margin-top: 30px;
+      background-color: #fff;
+      padding: 25px;
+      max-width: 500px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      color: #333;
+    }
+
+    #resultado h3 {
+      margin-top: 0;
+      color: #007bff;
+    }
+
+    #resultado p {
+      margin: 8px 0;
+    }
+
+    #resultado img {
+      display: block;
+      margin-top: 15px;
+      max-width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #007bff;
+      transition: transform 0.3s ease;
+    }
+
+    #resultado img:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      form, #resultado {
+        padding: 20px;
+      }
+
+      #resultado img {
+        max-width: 100px;
+        height: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <form id="formCadastro">
+    <h2>Cadastro de Usuário</h2>
+
+    <label for="nome">Nome Completo:</label>
+    <input type="text" id="nome" name="nome" placeholder="Ex: João da Silva" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" placeholder="Ex: exemplo@email.com" required>
+
+    <label for="senha">Senha:</label>
+    <input type="password" id="senha" name="senha" minlength="8" required>
+
+    <label for="confirmarSenha">Confirmar Senha:</label>
+    <input type="password" id="confirmarSenha" name="confirmarSenha" minlength="8" required>
+
+    <label>Gênero:</label>
+    <div class="radio-group">
+      <label><input type="radio" name="genero" value="Masculino" required> Masculino</label>
+      <label><input type="radio" name="genero" value="Feminino"> Feminino</label>
+      <label><input type="radio" name="genero" value="Outro"> Outro</label>
+    </div>
+
+    <label>Interesses:</label>
+    <div class="checkbox-group">
+      <label><input type="checkbox" name="interesses" value="Esportes"> Esportes</label>
+      <label><input type="checkbox" name="interesses" value="Música"> Música</label>
+      <label><input type="checkbox" name="interesses" value="Tecnologia"> Tecnologia</label>
+    </div>
+
+    <label for="foto">Enviar Foto de Perfil:</label>
+    <input type="file" id="foto" name="foto" accept="image/*">
+
+    <label for="pais">País de Origem:</label>
+    <select id="pais" name="pais" required>
+      <option value="">--Selecione um país--</option>
+      <option value="Brasil">Brasil</option>
+      <option value="Portugal">Portugal</option>
+      <option value="Estados Unidos">Estados Unidos</option>
+      <option value="França">França</option>
+      <option value="Japão">Japão</option>
+    </select>
+
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <!-- Onde os dados serão exibidos -->
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById('formCadastro').addEventListener('submit', function(event) {
+      event.preventDefault(); // impede envio do formulário
+
+      const senha = document.getElementById('senha').value;
+      const confirmarSenha = document.getElementById('confirmarSenha').value;
+
+      if (senha !== confirmarSenha) {
+        alert("As senhas não coincidem.");
+        return;
+      }
+
+      const nome = document.getElementById('nome').value;
+      const email = document.getElementById('email').value;
+      const genero = document.querySelector('input[name="genero"]:checked')?.value || 'Não informado';
+      const interesses = Array.from(document.querySelectorAll('input[name="interesses"]:checked')).map(el => el.value);
+      const pais = document.getElementById('pais').value;
+
+      // Exibir dados na tela
+      const resultadoDiv = document.getElementById('resultado');
+      resultadoDiv.innerHTML = `
+        <h3>Dados Cadastrados:</h3>
+        <p><strong>Nome:</strong> ${nome}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Gênero:</strong> ${genero}</p>
+        <p><strong>Interesses:</strong> ${interesses.length > 0 ? interesses.join(', ') : 'Nenhum'}</p>
+        <p><strong>País:</strong> ${pais}</p>
+      `;
+    });
+  </script>
+
+</body>
+</html>
